@@ -4,6 +4,7 @@
 That solution allows also having different versions of IP subblocks used in different bocks of the design as long as those blocks are marked OOC. Different versions are exported into different directories and then included into appropriate OOC blocksets.
 1. Support for conditional commands in EPRJ files (e.g. depending on the platform - different lowest level blocks should be included for Xilinx and for Altera - idea suggested by Marek Gumiński)
 1. The above point of course implies that the port for Altera/Quartus is finished. It is in very initial stage yet...
+
 ### Implementation of VCS (git) interface
 
 Typical command used to download the sources (the particular version)
