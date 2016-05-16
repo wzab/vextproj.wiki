@@ -58,7 +58,7 @@ We have two git related commands:
 
  `mkdir ext_src`
 
- `git archive --format tar --remote $repository_url $tag-name [$exported_directory] | (cd ext_src ; tar -xf - [--strip-components=$stripped_comp_num] )`
+ `git archive --format tar --remote $repository_url $tag-name [$exported_directory] | ( cd ext_src ; tar -xf - [--strip-components=$stripped_comp_num] )`
 
 1. The second form:
 `git_local clone_directory commit_or_tag_name [exported_directory [stripped_comp_num]]`
@@ -69,7 +69,7 @@ We have two git related commands:
 
  `mkdir ext_src`
 
- ` ( cd $clone_directory ; git archive --format tar $commit_or_tag_name [$exported_directory] ) | tar -xf - [--strip-components=$stripped_comp_num]`
+ ` ( cd $clone_directory ; git archive --format tar $commit_or_tag_name [$exported_directory] ) | ( cd ext_src ; tar -xf - [--strip-components=$stripped_comp_num] )`
 
 ## Implementation of the SVN interfaces
 
