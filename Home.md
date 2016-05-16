@@ -4,6 +4,27 @@
 That solution allows also having different versions of IP subblocks used in different bocks of the design as long as those blocks are marked OOC. Different versions are exported into different directories and then included into appropriate OOC blocksets.
 1. Support for conditional commands in EPRJ files (e.g. depending on the platform - different lowest level blocks should be included for Xilinx and for Altera - idea suggested by Marek Gumiński)
 1. The above point of course implies that the port for Altera/Quartus is finished. It is in very initial stage yet...
+### Implementation of VCS (git) interface
 
+Typical command used to download the sources (the particular version)
+
+`git archive --format tar --remote git@myarchive.githost.io:my_user_name/my_project.git tag-name directory/to/be/exported | tar -xf - --strip-components=2`
+
+The above works only with tags or branches.
+If we want to use the particular commit, then we must have local clone of the repository, and then we can 
+checkout the particular commit:
+` ( cd /path/to/local/clone ; git archive --format tar tag_or_commit_id directory/to/be/exported ) | tar -xf - --strip-components=1`
+
+This should be conveniently wrapped in the EPRJ line. One of possible solutions may be:
+
+`git repository_url tag_name directory stripped_comp_num`
+
+There is however one important requirement.
+Assuming that our extended project structure is under VCS, we don't want the imported repository content to spoil
+our repository. So it must be either imported somewhere outside the tree:
+
+`git repository_url tag_name target_directory directory stripped_comp_num`
+
+or we can tell git to ignore the imported content.
 
 
