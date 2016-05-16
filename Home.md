@@ -12,7 +12,7 @@ Typical command used to download the sources (the particular version)
 `git archive --format tar --remote git@myarchive.githost.io:my_user_name/my_project.git tag-name directory/to/be/exported | tar -xf - --strip-components=2`
 
 The above works only with tags or branches.
-If we want to use the particular commit, then we must have local clone of the repository, and then we can 
+If we want to use the particular commit, then we must have a local clone of the repository, and then we can 
 checkout the particular commit:
 ` ( cd /path/to/local/clone ; git archive --format tar tag_or_commit_id directory/to/be/exported ) | tar -xf - --strip-components=1`
 
