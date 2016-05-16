@@ -34,6 +34,32 @@ put the .gitignore file with single line `ext_src/` into our directory...
 In fact that solution seems to be better...
 
 When the project is rebuilt, the ext_src directory should be removed, recreated and populated with the repository content.
+## Final decision:
+We have two git related commands:
+
+1. The first form:
+`git_remote repository_url tag_name [exported_directory [stripped_comp_num]]`
+
+ It will be transformed into:
+
+ `rm -rf ext_src`
+
+ `mkdir ext_src`
+
+ `git archive --format tar --remote $repository_url $tag-name $exported_directory | (cd ext_src ; tar -xf - --strip-components=$stripped_comp_num )`
+
+1. The second form:
+`git_local clone_directory commit_or_tag_name [exported_directory [stripped_comp_num]]`
+
+ It will be transformed into:
+
+ `rm -rf ext_src`
+
+ `mkdir ext_src`
+
+ ` ( cd $clone_directory ; git archive --format tar $commit_or_tag_name $exported_directory ) | tar -xf - --strip-components=$stripped_comp_num`
+
+ 
 
 ### Using other repositories (SVN?)
 In case of other VCS we can alway implement a script for downloading the appropriate sources, and use the
