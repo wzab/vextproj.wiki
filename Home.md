@@ -5,7 +5,7 @@ That solution allows also having different versions of IP subblocks used in diff
 1. Support for conditional commands in EPRJ files (e.g. depending on the platform - different lowest level blocks should be included for Xilinx and for Altera - idea suggested by Marek Gumiński)
 1. The above point of course implies that the port for Altera/Quartus is finished. It is in very initial stage yet...
 
-### Implementation of VCS (git) interface
+## Implementation of VCS (git) interface
 
 Typical command used to download the sources (the particular version)
 
@@ -27,5 +27,20 @@ our repository. So it must be either imported somewhere outside the tree:
 `git repository_url tag_name target_directory directory stripped_comp_num`
 
 or we can tell git to ignore the imported content.
+
+We can simply assume, that the imported content should be always put into the "ext_src" subdirectory, and 
+put the .gitignore file with single line `ext_src/` into our directory...
+
+In fact that solution seems to be better...
+
+When the project is rebuilt, the ext_src directory should be removed, recreated and populated with the repository content.
+
+### Using other repositories (SVN?)
+In case of other VCS we can alway implement a script for downloading the appropriate sources, and use the
+`exec` line to execute it!
+
+### Patching the content received from the remote directory
+If we use the particular tag (release, version) from the external directory, we may need to patch it for our project.
+Therefore we need yer another EPRJ line `patch`...
 
 
