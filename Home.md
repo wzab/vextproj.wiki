@@ -1,6 +1,6 @@
 # TODO
 
-1. Support for arbitrary file properties (suggested by Walter F.J. Müller)
+1. Support for arbitrary file properties (suggested by Walter F.J. Müller) - done!
 1. Support for testbenches (suggested by Walter F.J. Müller)
 1. If the EPRJ file continues to evolve, it may be necessary to add the format version description. (As the sources included from the "alien" repository may be described with earlier version)
 1. Support for conditional commands in EPRJ files (e.g. depending on the platform - different lowest level blocks should be included for Xilinx and for Altera - idea suggested by Marek Gumiński)
