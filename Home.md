@@ -97,4 +97,15 @@ In case of other VCS we can always implement a script for downloading the approp
 If we use the particular tag (release, version) from the external directory, we may need to patch it for our project.
 Therefore we need yer another EPRJ line `patch`...
 
+# Simulation
 
+The simulation of designs with OOC blocks does not work (due to problem with compilation order).
+
+The behavioral simulation works, after all OOC blocks are "OOC unset".
+
+There are problems with post-synthesis and post-implementation simulation.
+
+These are the related issues:
+
+* http://www.xilinx.com/support/answers/64708.html
+* https://forums.xilinx.com/t5/Simulation-and-Verification/ERROR-XSIM-43-3225-Cannot-find-design-unit-xil-defaultlib-glbl/td-p/672483
