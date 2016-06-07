@@ -102,8 +102,9 @@ Therefore we need yer another EPRJ line `patch`...
 The simulation of designs with OOC blocks does not work (due to problem with compilation order).
 
 The behavioral simulation works, after all OOC blocks are "OOC unset".
+The post-synthesis and post-implementation functional simulations also work.
 
-There are problems with post-synthesis and post-implementation simulation.
+There are problems with post-synthesis timing and post-implementation timing simulations.
 
 These are the related issues:
 
