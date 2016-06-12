@@ -105,8 +105,15 @@ The behavioral simulation works, after all OOC blocks are "OOC unset".
 The post-synthesis and post-implementation functional simulations also work.
 
 There are problems with post-synthesis timing and post-implementation timing simulations.
+After checking the https://forums.xilinx.com/t5/Simulation-and-Verification/ERROR-XSIM-43-3225-Cannot-find-design-unit-xil-defaultlib-glbl/m-p/703641 I have modified the project building script so, that:
 
-These are the related issues:
+* If the project default lib is "xil_defaultlib" 
+* If the library for the block is "work"
+
+The library for the block is set to "xil_defaultlib". That solves the problem of post-synthesis and post-implementation timing simulations.
+
+
+Below are a few references describing the problems with simulation in Vivado:
 
 * http://www.xilinx.com/support/answers/64708.html
 * https://forums.xilinx.com/t5/Simulation-and-Verification/ERROR-XSIM-43-3225-Cannot-find-design-unit-xil-defaultlib-glbl/td-p/672483
